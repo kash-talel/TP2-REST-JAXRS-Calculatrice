@@ -1,0 +1,259 @@
+===== C.7 : premier service
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3'
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 1
+
+5
+===== Question C.1 : POST sur une méthode GET
+
+$ curl -i -X POST 'http://localhost:8080/RestWebApp/api/calcul/somme?a=2&b=3'
+HTTP/1.1 405 
+Allow: GET,OPTIONS
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 726
+
+<!doctype html><html lang="en"><head><title>HTTP Status 405 – Method Not Allowed</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 405 – Method Not Allowed</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Method Not Allowed</p><p><b>Description</b> The method received in the request-line is known by the origin server but not supported by the target resource.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+===== D.1 : soustraction et produit
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/soustraction?a=10&b=4'
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 1
+
+6
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/produit?a=6&b=7'
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 2
+
+42
+===== D.2 : division
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/division?a=7&b=2'
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 3
+
+3.5
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/division?a=7&b=0'
+HTTP/1.1 400 
+Content-Type: text/plain
+Content-Length: 34
+Connection: close
+
+Erreur : division par 0 impossible
+===== D.3 : observations
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/somme?a=2'
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 1
+
+2
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/somme?a=abc&b=3'
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 714
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Found</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+===== D.4 : @PathParam
+
+$ curl -i http://localhost:8080/RestWebApp/api/calcul/produit/6/7
+HTTP/1.1 200 
+Content-Type: text/plain
+Content-Length: 2
+
+42
+===== E.2 : JSON
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/somme/detail?a=2&b=3'
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 48
+
+{"a":2,"b":3,"operation":"somme","resultat":5.0}
+===== E.3 : en-tête Accept
+
+$ curl -i -H 'Accept: application/json' 'http://localhost:8080/RestWebApp/api/calcul/somme/detail?a=2&b=3'
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 48
+
+{"a":2,"b":3,"operation":"somme","resultat":5.0}
+
+$ curl -i -H 'Accept: application/xml' 'http://localhost:8080/RestWebApp/api/calcul/somme/detail?a=2&b=3'
+HTTP/1.1 406 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 847
+
+<!doctype html><html lang="en"><head><title>HTTP Status 406 – Not Acceptable</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 406 – Not Acceptable</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Acceptable</p><p><b>Description</b> The target resource does not have a current representation that would be acceptable to the user agent, according to the proactive negotiation header fields received in the request, and the server is unwilling to supply a default representation.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+===== E.4 : divisionDetail
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/division/detail?a=7&b=2'
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 51
+
+{"a":7,"b":2,"operation":"division","resultat":3.5}
+
+$ curl -i 'http://localhost:8080/RestWebApp/api/calcul/division/detail?a=7&b=0'
+HTTP/1.1 400 
+Content-Type: application/json
+Content-Length: 47
+Connection: close
+
+{"erreur":"Erreur : division par 0 impossible"}
+===== F.3 : création et lecture (tests 1 à 7)
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"somme","a":8,"b":2}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 201 
+Location: http://localhost:8080/RestWebApp/api/operations/1
+Content-Type: application/json
+Content-Length: 56
+
+{"a":8,"b":2,"id":1,"operateur":"somme","resultat":10.0}
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"division","a":7,"b":2}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 201 
+Location: http://localhost:8080/RestWebApp/api/operations/2
+Content-Type: application/json
+Content-Length: 58
+
+{"a":7,"b":2,"id":2,"operateur":"division","resultat":3.5}
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 117
+
+[{"a":8,"b":2,"id":1,"operateur":"somme","resultat":10.0},{"a":7,"b":2,"id":2,"operateur":"division","resultat":3.5}]
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations/2
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 58
+
+{"a":7,"b":2,"id":2,"operateur":"division","resultat":3.5}
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations/99
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 714
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Found</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"division","a":7,"b":0}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 400 
+Content-Type: application/json
+Content-Length: 30
+Connection: close
+
+{"erreur":"Calcul impossible"}
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"racine","a":9,"b":0}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 400 
+Content-Type: application/json
+Content-Length: 30
+Connection: close
+
+{"erreur":"Calcul impossible"}
+===== F.4 : PUT
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"operateur":"produit","a":8,"b":2}' http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 58
+
+{"a":8,"b":2,"id":1,"operateur":"produit","resultat":16.0}
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 58
+
+{"a":8,"b":2,"id":1,"operateur":"produit","resultat":16.0}
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"operateur":"produit","a":8,"b":2}' http://localhost:8080/RestWebApp/api/operations/99
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 714
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Found</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"operateur":"division","a":8,"b":0}' http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 400 
+Content-Type: application/json
+Content-Length: 30
+Connection: close
+
+{"erreur":"Calcul impossible"}
+===== F.5 : DELETE
+
+$ curl -i -X DELETE http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 204 
+
+
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 714
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Found</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+
+$ curl -i -X DELETE http://localhost:8080/RestWebApp/api/operations/1
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 714
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> Not Found</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/10.1.62</h3></body></html>
+===== Synthèse Q6 : idempotence
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"somme","a":1,"b":1}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 201 
+Location: http://localhost:8080/RestWebApp/api/operations/3
+Content-Type: application/json
+Content-Length: 55
+
+{"a":1,"b":1,"id":3,"operateur":"somme","resultat":2.0}
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"somme","a":1,"b":1}' http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 201 
+Location: http://localhost:8080/RestWebApp/api/operations/4
+Content-Type: application/json
+Content-Length: 55
+
+{"a":1,"b":1,"id":4,"operateur":"somme","resultat":2.0}
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"operateur":"somme","a":5,"b":5}' http://localhost:8080/RestWebApp/api/operations/2
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 56
+
+{"a":5,"b":5,"id":2,"operateur":"somme","resultat":10.0}
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"operateur":"somme","a":5,"b":5}' http://localhost:8080/RestWebApp/api/operations/2
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 56
+
+{"a":5,"b":5,"id":2,"operateur":"somme","resultat":10.0}
+
+$ curl -i http://localhost:8080/RestWebApp/api/operations
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 170
+
+[{"a":5,"b":5,"id":2,"operateur":"somme","resultat":10.0},{"a":1,"b":1,"id":3,"operateur":"somme","resultat":2.0},{"a":1,"b":1,"id":4,"operateur":"somme","resultat":2.0}]
